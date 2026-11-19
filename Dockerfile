@@ -33,34 +33,13 @@ FROM --platform=linux/amd64 rocker/shiny:4.4.0
 # che un aggiornamento dei pin richiede SEMPRE di ricompilare il punto 4 per
 # intero (sf + terra + lwgeom insieme), mai un pacchetto alla volta.
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    software-properties-common \
-    gnupg \
-    && add-apt-repository -y ppa:ubuntugis/ubuntugis-unstable \
-    && apt-get update && apt-get install -y --no-install-recommends \
-    gdal-bin=3.8.4+dfsg-1~jammy0 \
-    libgdal-dev=3.8.4+dfsg-1~jammy0 \
-    libgdal34=3.8.4+dfsg-1~jammy0 \
-    gdal-data=3.8.4+dfsg-1~jammy0 \
-    libproj-dev=9.3.1-1~jammy0 \
-    libproj25=9.3.1-1~jammy0 \
-    proj-bin=9.3.1-1~jammy0 \
-    proj-data=9.3.1-1~jammy0 \
-    libgeos-dev=3.12.1-1~jammy0 \
-    libgeos-c1v5=3.12.1-1~jammy0 \
-    libgeos3.12.1=3.12.1-1~jammy0 \
-    libudunits2-dev \
-    libssl-dev \
-    libcurl4-openssl-dev \
-    libfontconfig1-dev \
-    libfreetype6-dev \
-    libharfbuzz-dev \
-    libfribidi-dev \
-    libpng-dev \
-    libtiff5-dev \
-    libjpeg-dev \
-    libxml2-dev \
-    wget \
-    curl \
+    gdal-bin libgdal-dev \
+    libproj-dev proj-bin proj-data \
+    libgeos-dev \
+    libudunits2-dev libssl-dev libcurl4-openssl-dev \
+    libfontconfig1-dev libfreetype6-dev libharfbuzz-dev libfribidi-dev \
+    libpng-dev libtiff5-dev libjpeg-dev libxml2-dev \
+    wget curl \
     && rm -rf /var/lib/apt/lists/*
 
 # Verifica che le versioni siano state effettivamente aggiornate (fail-fast:
