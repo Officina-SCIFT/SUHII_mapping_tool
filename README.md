@@ -10,6 +10,10 @@
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
+## Support the project
+
+This tool is **open source**: the code is public and free for anyone to inspect, reuse and improve, and using it will always be free. If you find it useful and would like to help us maintain and develop it, you can make a voluntary donation via PayPal: [paypal.me/yabastabologna](https://paypal.me/yabastabologna). Please write **"donazione SCIFT"** in the payment note so that we know the contribution is meant for this project. Any amount is welcome and helps keep land-monitoring tools open and accessible.
+
 ---
 
 ## What does it do?
@@ -478,6 +482,10 @@ Ci piacerebbe sapere come utilizzi il flusso di lavoro. Il tuo contributo ci aiu
   
 Se lo desideri, puoi anche condividere la tua esperienza sull'utilizzo del flusso di lavoro e sull'impatto dei risultati ottenuti.  
 Grazie per il tuo contributo nel rendere questo progetto più aperto, utile e collaborativo! 🌍  
+
+## Sostieni il progetto
+
+Questo strumento è **open source**: il codice è pubblico, liberamente consultabile, riutilizzabile e migliorabile da chiunque, e il suo uso resta sempre gratuito. Se ti è utile e vuoi contribuire a mantenerlo e svilupparlo, puoi fare una donazione libera tramite PayPal: [paypal.me/yabastabologna](https://paypal.me/yabastabologna). Nella causale scrivi **"donazione SCIFT"**, così sapremo che il contributo è destinato a questo progetto. Ogni importo è apprezzato e aiuta a mantenere aperti e accessibili strumenti di monitoraggio del territorio.
 
 ---
 
