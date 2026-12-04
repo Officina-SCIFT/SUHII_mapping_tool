@@ -514,7 +514,7 @@ leaflet(options = leafletOptions(minZoom = 8)) |>
   )
 ```
 
-```{r green-stat, eval=has_dist}
+```{r green-stat, eval=has_dist, results='asis'}
 if (!is.na(stats$pct_urban_beyond_300m_green)) {
   cat(sprintf(
     "\n**%s%%** of the urban area is more than 300 m from the nearest green or\n",
