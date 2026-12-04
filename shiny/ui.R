@@ -19,7 +19,7 @@ library(plotly)
 # the sidebar button and the About tab).
 FEEDBACK_URL <- paste0(
   "https://docs.google.com/forms/d/e/",
-  "1FAIpQLScuYIyojP9iiTP3vjk2wFNVpeEuBwITrGmT-Cp-hU-JH-i7mw/viewform?usp=sf_link"
+  "1FAIpQLScPsFdDerNaYa_WPHlRN-0qV5SfJcZ4uILIQK0cef_2M6jNOg/viewform"
 )
 
 ui <- page_sidebar(
