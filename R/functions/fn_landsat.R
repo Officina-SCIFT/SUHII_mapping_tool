@@ -30,30 +30,34 @@
   }
 }
 
+# Last COMPLETED warm season before `today`.
+# `warm_months` must be in chronological order, e.g. c(12, 1, 2) = Dec -> Feb.
 .season_window <- function(warm_months, today = Sys.Date()) {
-  y <- as.integer(format(today, "%Y"))
-  if (max(warm_months) > min(warm_months)) {
-    s <- as.Date(sprintf("%d-%02d-01", y, min(warm_months)))
-    e <- as.Date(format(seq(as.Date(sprintf("%d-%02d-01", y, max(warm_months))),
-                             by = "1 month", length.out = 2)[2] - 1, "%Y-%m-%d"))
-    if (today <= e) {
-      y <- y - 1
-      s <- as.Date(sprintf("%d-%02d-01", y, min(warm_months)))
-      e <- as.Date(format(seq(as.Date(sprintf("%d-%02d-01", y, max(warm_months))),
-                               by = "1 month", length.out = 2)[2] - 1, "%Y-%m-%d"))
-    }
-  } else {
-    sm <- min(warm_months); em <- max(warm_months)
-    s  <- as.Date(sprintf("%d-%02d-01", y-1, sm))
-    e  <- as.Date(format(seq(as.Date(sprintf("%d-%02d-01", y, em)),
-                              by = "1 month", length.out = 2)[2] - 1, "%Y-%m-%d"))
-    if (today <= e) {
-      s <- as.Date(sprintf("%d-%02d-01", y-2, sm))
-      e <- as.Date(format(seq(as.Date(sprintf("%d-%02d-01", y-1, em)),
-                               by = "1 month", length.out = 2)[2] - 1, "%Y-%m-%d"))
-    }
+  start_month <- warm_months[1]
+  end_month   <- warm_months[length(warm_months)]
+
+  # last day of a month = first day of the following month minus one
+  last_day <- function(year, month) {
+    first_day <- as.Date(sprintf("%d-%02d-01", year, month))
+    seq(first_day, by = "1 month", length.out = 2)[2] - 1
   }
-  list(start_date = s, end_date = e)
+
+  # 1. find when the season ended
+  end_year <- as.integer(format(today, "%Y"))
+  end_date <- last_day(end_year, end_month)
+  if (today <= end_date) {          # not finished yet: go back one year
+    end_year <- end_year - 1
+    end_date <- last_day(end_year, end_month)
+  }
+
+  # 2. go back to when it started
+  start_year <- end_year
+  if (start_month > end_month) {    # season crosses New Year
+    start_year <- end_year - 1
+  }
+  start_date <- as.Date(sprintf("%d-%02d-01", start_year, start_month))
+
+  list(start_date = start_date, end_date = end_date)
 }
 
 
